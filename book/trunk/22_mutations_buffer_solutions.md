@@ -95,7 +95,7 @@ for tick in 0..100 {
 }
 ```
 
-`drain(..)` empties a `Vec` without freeing its buffer, so after the first few busy ticks `to_remove.capacity()` and `to_insert.capacity()` settle at the high-water mark and stop growing. Reusing the buffers means cleanup does zero allocation in steady state; a fresh `Vec` per tick would pay an allocation, and a later free, every tick on the hot path for no benefit. This is the [§4](04_cost_and_budget.md) budget again: the cheapest allocation is the one you already made.
+`drain(..)` empties a `Vec` without freeing its buffer, so after the first few busy ticks `to_remove.capacity()` and `to_insert.capacity()` settle at the high-water mark and stop growing. Reusing the buffers means cleanup does zero allocation in steady state; a fresh `Vec` per tick would pay an allocation, and a later free, every tick on the hot path. Whether that cost is visible depends on scale, measured on this book's simulator (600 ticks, ~18 000 live entities, 33 ms budget): halving the per-tick allocation volume (122 KB to 59 KB per tick) moved the mean tick time by less than measurement noise (0.170 ms vs 0.172 ms). The cost binds at the walls of [§29](29_wall_10k_to_1m.md) - long runs, high entity counts, tight budgets, constrained power - where churn accumulates; at desktop-sim scale the difference is not measurable. This is the [§4](04_cost_and_budget.md) budget again: the cheapest allocation is the one you already made - and the way to know whether it matters is to measure your own scale.
 
 ## Exercise 7 - Graphics pipeline analogy
 

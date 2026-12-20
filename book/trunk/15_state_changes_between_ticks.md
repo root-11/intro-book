@@ -18,7 +18,7 @@ A subtle case is *insertions*. A creature born during a tick (via `apply_reprodu
 
 Within one system, the writes *can* be in-tick: a system that updates `pos` for every creature in a loop applies each write immediately, because the rest of the system is the only reader and the only writer. The buffering rule is between *systems*, not between iterations within one system. Inside a system, the writes are sequential; between systems, the writes are batched.
 
-The shape that emerges is: read everything into local arrays at system entry; do work; write outputs to buffers at system exit; commit at tick boundary. It is the same shape as the audio engine's frame buffer, the database's transaction commit, and the version-controlled file system's commit-and-merge. They all solve the same problem: how do you read consistent state while the world is changing?
+The shape that emerges is: read everything into local arrays at system entry; do work; write outputs to buffers at system exit; commit at tick boundary. Local arrays are fresh per-tick allocations, and whether that matters is a scale question - measured on this book's simulator, halving the per-tick allocation volume did not move the mean tick time outside noise, while the cost binds at the walls of [§29](29_wall_10k_to_1m.md); [§22](22_mutations_buffer.md) exercise 6 has the numbers. It is the same shape as the audio engine's frame buffer, the database's transaction commit, and the version-controlled file system's commit-and-merge. They all solve the same problem: how do you read consistent state while the world is changing?
 
 ## Exercises
 
