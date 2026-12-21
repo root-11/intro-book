@@ -20,7 +20,7 @@ Write an entry-level programming textbook in Rust, taught from first principles 
 ## Proposed repo layout
 ```
 intro/
-├── CLAUDE.md                # durable context
+├── AGENTS.md                # durable context
 ├── PLAN.md                  # this file
 ├── README.md                # public-facing intro (rewrite later)
 ├── .env                     # gitignored, holds MONOGRAPH_PATH
@@ -50,7 +50,7 @@ intro/
 
 ## Order of work
 
-**M0 - Alignment.** This plan, accepted or amended. Output: `PLAN.md` v1, `CLAUDE.md` v1.
+**M0 - Alignment.** This plan, accepted or amended. Output: `PLAN.md` v1, `AGENTS.md` v1.
 
 **M1 - The spine.**
 - `concepts/dag.md`: ~40 nodes, edges drawn, Mermaid or plain.
@@ -100,3 +100,20 @@ intro/
 - M2 - through-line simulator: spec drafted at `code/sim/SPEC.md` (this milestone is partially complete; the working code follows once the spec is reviewed).
 - M3 (parallel, not sequential): one fully-worked trunk section as format calibration.
 - Build infrastructure: `chapters/` directory, `book.toml` for mdbook, `build.py` adapted from Krupke. Set up when there is at least one chapter to render.
+
+## Live plan carried from PART_II.md (added 2026-12-21)
+
+`PART_II.md` (archived at `design/PART_II.md`) proposed a second act;
+chapters 45-57 executed most of it (opener, operations group, limits arc,
+finale). One item remains live:
+
+- **Group B - schema evolution** (criterion: extendibility). §36 versions a
+  save with a header byte; renaming a column, splitting one, changing a
+  unit, back-filling a derived column is a project, not a paragraph. Plan:
+  schema-as-data - a column registry plus a forward/back migration runner.
+  Measurement: migration throughput; triple-store vs column-direct size
+  under schema churn. Builds on §36/§37. Monograph boundary: schema-as-data
+  is the doorway to the API-Compiler; name it, do not walk through.
+  Open decision (Bjorn's): standalone chapter, or folded into the chapter 46
+  log/replay material. The 2026-12-01 production review's #1 gap ("log
+  outlives the code") lands here.
